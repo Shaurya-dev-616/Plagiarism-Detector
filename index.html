@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veritas — Plagiarism Detector</title>
+<meta name="description" content="Detect copied documents, source code, and AI-generated text in seconds." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <div class="brand-name">Veritas</div>
+          <div class="brand-tag">Plagiarism Detector</div>
+        </div>
+      </div>
+      <nav class="nav-meta">
+        <span class="dot"></span> Runs locally in your browser
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Detect copied work,<br/><em>in seconds.</em></h1>
+      <p>Compare documents, source code, and spot AI-generated writing — all without uploading your files anywhere.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="document" role="tab">📄 Document</button>
+      <button class="tab" data-tab="code" role="tab">💻 Source Code</button>
+      <button class="tab" data-tab="ai" role="tab">🤖 AI Content</button>
+    </div>
+
+    <!-- DOCUMENT -->
+    <section class="panel active" id="panel-document">
+      <div class="grid">
+        <div class="card">
+          <h3>Document A</h3>
+          <div class="dropzone" data-target="docA"></div>
+          <textarea id="docA" placeholder="Paste or drop text here..."></textarea>
+        </div>
+        <div class="card">
+          <h3>Document B</h3>
+          <div class="dropzone" data-target="docB"></div>
+          <textarea id="docB" placeholder="Paste or drop text here..."></textarea>
+        </div>
+        <div class="card result">
+          <h3>Similarity</h3>
+          <div class="gauge" id="gauge-doc"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="bar"/></svg><div class="gauge-value">0<span>%</span></div></div>
+          <div class="metrics" id="metrics-doc"></div>
+          <button class="btn primary" id="run-doc">Analyze documents</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODE -->
+    <section class="panel" id="panel-code">
+      <div class="grid">
+        <div class="card">
+          <h3>Source A</h3>
+          <textarea class="mono" id="codeA" placeholder="Paste source code..."></textarea>
+        </div>
+        <div class="card">
+          <h3>Source B</h3>
+          <textarea class="mono" id="codeB" placeholder="Paste source code..."></textarea>
+        </div>
+        <div class="card result">
+          <h3>Structural similarity</h3>
+          <div class="gauge" id="gauge-code"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="bar"/></svg><div class="gauge-value">0<span>%</span></div></div>
+          <div class="metrics" id="metrics-code"></div>
+          <button class="btn primary" id="run-code">Compare code</button>
+          <p class="hint">Identifiers and literals are normalized so renamed variables still match.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="panel" id="panel-ai">
+      <div class="grid grid-ai">
+        <div class="card">
+          <h3>Text to analyze</h3>
+          <textarea id="aiText" placeholder="Paste an essay, article, or paragraph..."></textarea>
+        </div>
+        <div class="card result">
+          <h3>AI-likelihood</h3>
+          <div class="gauge" id="gauge-ai"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="bar"/></svg><div class="gauge-value">0<span>%</span></div></div>
+          <div class="metrics" id="metrics-ai"></div>
+          <button class="btn primary" id="run-ai">Analyze text</button>
+          <p class="hint">Uses entropy, bigram uniqueness, and sentence-length variance.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>© Veritas</span>
+      <span>Algorithms: Jaccard · LCS · Shannon entropy</span>
+    </footer>
+  </main>
+
+  <script src="detectors.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
